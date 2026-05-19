@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayEase Web Application</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="app-styles.css">
+    
+    <!-- PDF Generation Library for downloading Payslips -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <!-- ==================== LOGIN VIEW ==================== -->
+    <div id="login-view" class="view active-view">
+        <div class="figma-login-wrapper">
+            <!-- Left Side / Form -->
+            <div class="figma-login-left">
+                <div class="figma-top-nav">
+                    <div class="brand figma-brand">
+                        <i class="ph-fill ph-wallet"></i> PayEase
+                    </div>
+                </div>
+
+                <div class="figma-form-container">
+                    <form id="signin-form" class="auth-form active-form figma-form">
+                        <h2 class="figma-title">WELCOME BACK!</h2>
+                        <p class="figma-subtitle" style="margin-bottom: 24px;">Don't have an account, <span class="figma-link auth-tab" data-target="signup">Sign up</span></p>
+                        <div id="signin-error" class="error-banner" style="display:none;"></div>
+                        
+                        <div class="figma-input-group">
+                            <label>Username</label>
+                            <input type="text" id="login-username" placeholder="deniel123@gmail.com" required class="figma-input">
+                        </div>
+                        
+                        <div class="figma-input-group">
+                            <label>Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="login-password" placeholder="••••••••" required class="figma-input">
+                                <i class="ph ph-eye toggle-password figma-eye"></i>
+                            </div>
+                        </div>
+
+                        <div class="figma-form-actions">
+                            <label class="figma-remember">
+                                <div class="figma-checkbox"><input type="checkbox"><span></span></div>
+                                <span>Remember me</span>
+                            </label>
+                            <a href="#" class="figma-forgot">Forget password?</a>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary figma-submit">Sign In</button>
+                        
+                        <div class="figma-social-title">
+                            <div class="figma-line"></div>
+                            <p>or continue with</p>
+                            <div class="figma-line"></div>
+                        </div>
+                        
+                        <div class="figma-social-login">
+                            <button type="button" class="figma-social-btn"><i class="ph-fill ph-google-logo" style="color: #ea4335"></i></button>
+                            <button type="button" class="figma-social-btn"><i class="ph-fill ph-apple-logo"></i></button>
+                            <button type="button" class="figma-social-btn"><i class="ph-fill ph-facebook-logo" style="color: #1877f2"></i></button>
+                        </div>
+                    </form>
+
+                    <!-- Sign up form proxy so JS is happy -->
+                    <form id="signup-form" class="auth-form figma-form">
+                        <h2 class="figma-title">JOIN PAYEASE</h2>
+                        <p class="figma-subtitle" style="margin-bottom: 24px;">Already have an account, <span class="figma-link auth-tab" data-target="signin">Sign in</span></p>
+                        <div id="signup-error" class="error-banner" style="display:none;"></div>
+                        <div id="signup-success" class="success-banner" style="display:none;">Account created! You can now Sign In.</div>
+                        
+                        <div class="figma-input-group">
+                            <label>Choose Username</label>
+                            <input type="text" id="reg-username" placeholder="Unique username" required pattern="[A-Za-z0-9_]{3,20}" class="figma-input">
+                        </div>
+                        <div class="figma-input-group">
+                            <label>Create Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="reg-password" placeholder="Min 6 characters" required minlength="6" class="figma-input">
+                                <i class="ph ph-eye toggle-password figma-eye"></i>
+                            </div>
+                        </div>
+                        <!-- Hidden roles for defaults -->
+                        <div style="display:none;">
+                            <input type="radio" name="reg-role" value="employee" checked>
+                            <input type="radio" name="reg-role" value="admin">
+                        </div>
+                        <button type="submit" class="btn btn-primary figma-submit">Register Account</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side / Image -->
+            <div class="figma-login-right">
+                <div class="figma-right-menu">
+                    <a href="#">Help</a>
+                    <a href="#">Contact us</a>
+                    <a href="#" class="figma-lang">English <i class="ph ph-caret-down"></i></a>
+                    <a href="#" class="auth-tab" data-target="signup">Sign Up</a>
+                </div>
+                <div class="figma-graphic">
+                    <img src="login-image.png" alt="PayEase Graphic" style="width: 100%; max-height: 80vh; object-fit: contain; filter: drop-shadow(0 20px 30px rgba(47, 139, 188, 0.15)); padding: 20px;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== EMPLOYEE DASHBOARD ==================== -->
+    <div id="employee-view" class="view">
+        <div class="dashboard-layout">
+            <!-- Sidebar for Employee -->
+            <aside class="sidebar collapsed-sidebar">
+                <div class="brand sidebar-brand">
+                    <i class="ph-fill ph-wallet"></i> <span>PayEase</span>
+                </div>
+                <ul class="nav">
+                    <li><a href="#" class="active"><i class="ph-fill ph-plus-circle"></i> <span>Submit Payroll</span></a></li>
+                </ul>
+                <div class="sidebar-bottom">
+                    <button class="logout-btn"><i class="ph ph-sign-out"></i> <span>Sign Out</span></button>
+                </div>
+            </aside>
+            
+            <main class="main-content">
+                <header class="top-nav">
+                    <div>
+                        <h1>Submit Payroll Details</h1>
+                        <p class="subtitle">Enter your hours and variables for this period to generate your payslip.</p>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar emp-avatar" id="emp-avatar-display">U</div>
+                        <span class="emp-name-display" id="emp-username-display">Employee</span>
+                    </div>
+                </header>
+
+                <div class="emp-grid">
+                    <!-- Left: Input Form -->
+                    <div class="surface-card">
+                        <h3 class="card-title">Payroll Variables</h3>
+                        <form id="emp-payroll-form">
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label>Full Name on Payslip</label>
+                                    <input type="text" id="emp-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Base Salary (₹)</label>
+                                    <input type="number" id="emp-base" placeholder="4000" required>
+                                </div>
+                            </div>
+                            
+                            <div class="input-grid">
+                                <div class="input-group">
+                                    <label>Paid Leaves (Days)</label>
+                                    <div class="input-with-icon">
+                                        <i class="ph ph-calendar-check"></i>
+                                        <input type="number" id="emp-paid-leaves" value="0" min="0">
+                                    </div>
+                                    <small class="helper-text">No deduction.</small>
+                                </div>
+                                <div class="input-group">
+                                    <label>Unpaid Absences (Days)</label>
+                                    <div class="input-with-icon">
+                                        <i class="ph ph-calendar-x"></i>
+                                        <input type="number" id="emp-absences" value="0" min="0">
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label>Overtime (Hours)</label>
+                                    <div class="input-with-icon">
+                                        <i class="ph ph-clock-afternoon"></i>
+                                        <input type="number" id="emp-overtime" value="0" min="0">
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label>Bonuses (₹)</label>
+                                    <div class="input-with-icon">
+                                        <i class="ph ph-gift"></i>
+                                        <input type="number" id="emp-bonus" value="0" min="0">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <hr class="divider">
+                            <div class="settings-row">
+                                <div class="input-group" style="margin-bottom: 0;">
+                                    <label style="margin-bottom: 4px;">Working Days this Month</label>
+                                    <div class="input-with-icon" style="max-width: 250px;">
+                                        <i class="ph ph-calendar-blank"></i>
+                                        <input type="number" id="emp-working-days" value="20" min="1" max="31">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right: Real-time Payslip Preview -->
+                    <div class="preview-panel">
+                        <h3 class="card-title">Real-time Preview</h3>
+                        <div class="payslip-card" id="payslip-preview">
+                            <div class="payslip-header">
+                                <div class="payslip-logo"><i class="ph-fill ph-wallet"></i> PayEase</div>
+                                <div class="payslip-date" id="preview-date">Oct 2023</div>
+                            </div>
+                            
+                            <h2 class="payslip-name" id="preview-name">Your Name</h2>
+                            
+                            <div class="payslip-line-items">
+                                <div class="line-item">
+                                    <span>Base Salary</span>
+                                    <span id="preview-base">₹0.00</span>
+                                </div>
+                                <div class="line-item deduction">
+                                    <span>Unpaid Absences <small id="preview-absences-count">(0 days)</small></span>
+                                    <span id="preview-deduction">-₹0.00</span>
+                                </div>
+                                <div class="line-item addition">
+                                    <span>Overtime <small id="preview-overtime-count">(0 hrs)</small></span>
+                                    <span id="preview-overtime">+₹0.00</span>
+                                </div>
+                                <div class="line-item addition">
+                                    <span>Bonus</span>
+                                    <span id="preview-bonus">+₹0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="payslip-total">
+                                <span>Net Pay</span>
+                                <span id="preview-total" class="highlight-total">₹0.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-block" id="btn-generate"><i class="ph ph-paper-plane-tilt"></i> Generate & Submit</button>
+                            <button class="btn btn-secondary btn-block" id="btn-download" style="display:none;"><i class="ph ph-download-simple"></i> Download PDF</button>
+                        </div>
+                        <div id="submit-success" class="success-msg" style="display:none;">
+                            <i class="ph-fill ph-check-circle"></i> Successfully submitted to Admin!
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <div id="admin-view" class="view">
+        <div class="dashboard-layout">
+            <!-- Sidebar for Admin -->
+            <aside class="sidebar">
+                <div class="brand sidebar-brand">
+                    <i class="ph-fill ph-wallet"></i> <span>PayEase</span>
+                </div>
+                <ul class="nav">
+                    <li><a href="#" class="admin-nav-item active" data-tab="admin-tab-overview"><i class="ph-fill ph-squares-four"></i> <span>Overview</span></a></li>
+                    <li><a href="#" class="admin-nav-item" data-tab="admin-tab-team"><i class="ph ph-users"></i> <span>Team Directory</span></a></li>
+                </ul>
+                <div class="sidebar-bottom">
+                    <button class="logout-btn"><i class="ph ph-sign-out"></i> <span>Sign Out</span></button>
+                </div>
+            </aside>
+            
+            <main class="main-content">
+                <header class="top-nav">
+                    <div>
+                        <h1 id="admin-header-title">Admin Overview</h1>
+                        <p class="subtitle" id="admin-header-sub">Review generated payslips and metrics.</p>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar admin-avatar" id="admin-avatar-display">A</div>
+                        <span class="admin-name-display" id="admin-username-display">Admin</span>
+                    </div>
+                </header>
+
+                <!-- TAB 1: OVERVIEW -->
+                <div id="admin-tab-overview" class="admin-tab active-tab">
+                    
+                    <div class="admin-controls" style="display:flex; justify-content:flex-end; margin-bottom: 20px;">
+                        <div class="month-selector-wrapper">
+                            <i class="ph ph-calendar"></i>
+                            <select id="admin-month-selector" class="custom-select">
+                                <option value="all">All Time</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon purple-icon"><i class="ph ph-money"></i></div>
+                            <div class="stat-info">
+                                <p class="stat-label">Total Payroll Generated</p>
+                                <h3 class="stat-value" id="admin-total-payout">₹0.00</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue-icon"><i class="ph ph-clock-countdown"></i></div>
+                            <div class="stat-info">
+                                <p class="stat-label">Total Overtime Paid</p>
+                                <h3 class="stat-value" id="admin-total-overtime">₹0.00</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green-icon"><i class="ph ph-file"></i></div>
+                            <div class="stat-info">
+                                <p class="stat-label">Payslips Processed</p>
+                                <h3 class="stat-value" id="admin-slip-count">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Main Layout -->
+                    <div class="admin-main-grid">
+                        <!-- Table Section -->
+                        <div class="surface-card table-wrapper">
+                            <div class="card-header-flex">
+                                <h3 class="card-title">Recent Payslips</h3>
+                                <button class="btn-icon" id="refresh-admin-slips"><i class="ph ph-arrows-clockwise"></i></button>
+                            </div>
+                            <div class="modern-table-container">
+                                <table class="modern-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Employee</th>
+                                            <th>Base Salary</th>
+                                            <th>Deductions</th>
+                                            <th>Additions</th>
+                                            <th>Net Payout</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-table-body">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                                <div id="empty-state-slips" class="empty-state">
+                                    <i class="ph ph-folder-open"></i>
+                                    <p>No payslips generated yet.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Report Section -->
+                        <div class="surface-card chart-wrapper">
+                            <h3 class="card-title">Payout Breakdown</h3>
+                            <div class="chart-container">
+                                <div class="bar-chart" id="admin-chart">
+                                    <!-- Bars populated by JS -->
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item"><span class="dot primary"></span> Base</div>
+                                    <div class="legend-item"><span class="dot secondary"></span> Overtime/Bonus</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: TEAM DIRECTORY -->
+                <div id="admin-tab-team" class="admin-tab">
+                    <div class="surface-card">
+                        <div class="card-header-flex">
+                            <h3 class="card-title">Registered Users</h3>
+                            
+                            <div class="search-bar">
+                                <i class="ph ph-magnifying-glass"></i>
+                                <input type="text" id="user-search-input" placeholder="Search usernames...">
+                            </div>
+                        </div>
+                        
+                        <div class="modern-table-container">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Role</th>
+                                        <th>Created Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                            <div id="empty-state-users" class="empty-state">
+                                <i class="ph ph-users"></i>
+                                <p>No users found.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayEase - Premium Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand"><i class="ph-fill ph-wallet"></i> PayEase</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="nav-item active" data-tab="tab-overview">
+                    <i class="ph-fill ph-squares-four"></i> Dashboard
+                </a>
+                <a class="nav-item" data-tab="tab-employees">
+                    <i class="ph ph-users"></i> Employees
+                </a>
+                <a class="nav-item" data-tab="tab-attendance">
+                    <i class="ph ph-calendar-check"></i> Attendance
+                </a>
+                <a class="nav-item" data-tab="tab-payroll">
+                    <i class="ph ph-money"></i> Payroll Processing
+                </a>
+                <a class="nav-item" data-tab="tab-calculator">
+                    <i class="ph ph-calculator"></i> Salary Calculator
+                </a>
+                <a class="nav-item" data-tab="tab-reports">
+                    <i class="ph ph-chart-pie-slice"></i> Reports
+                </a>
+                <a class="nav-item" data-tab="tab-settings" style="margin-top: 40px;">
+                    <i class="ph ph-gear"></i> Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT WRAPPER -->
+        <main class="main-wrapper">
+            <div class="bg-shape-1"></div>
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Search employees, payrolls, or reports...">
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="btn-cta" id="btn-generate-payroll"><i class="ph-fill ph-lightning"></i> Generate Payroll</button>
+
+                    <div class="icon-btn">
+                        <i class="ph ph-moon"></i>
+                    </div>
+                    <div class="icon-btn" id="notif-btn">
+                        <i class="ph ph-bell"></i>
+                        <span class="badge" id="notif-badge">3</span>
+                    </div>
+
+                    <div class="profile-dropdown" id="admin-logout" title="Click to Logout">
+                        <div class="avatar">A</div>
+                        <div class="profile-info">
+                            <span class="profile-name">Admin User</span>
+                            <span class="profile-role">Super Admin</span>
+                        </div>
+                        <i class="ph ph-sign-out" style="color: #E11D48; margin-left: 8px;"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTENT AREA -->
+            <div class="content-area">
+
+                <!-- TAB: OVERVIEW -->
+                <div id="tab-overview" class="tab-content active">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Welcome back, Admin!</h1>
+                            <p class="page-subtitle">Here's your payroll & HR summary for May 2026.</p>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="glass-card">
+                            <div class="stat-header">
+                                <div class="stat-icon icon-blue"><i class="ph-fill ph-users-three"></i></div>
+                                <div class="stat-trend trend-up"><i class="ph ph-trend-up"></i> +12%</div>
+                            </div>
+                            <div class="stat-label">Total Employees</div>
+                            <div class="stat-value">10</div>
+                            <div class="mini-chart">
+                                <div class="mini-bar" style="height: 40%"></div>
+                                <div class="mini-bar" style="height: 60%"></div>
+                                <div class="mini-bar" style="height: 80%"></div>
+                                <div class="mini-bar" style="height: 50%"></div>
+                                <div class="mini-bar" style="height: 90%"></div>
+                                <div class="mini-bar active" style="height: 100%"></div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="stat-header">
+                                <div class="stat-icon icon-green"><i class="ph-fill ph-bank"></i></div>
+                                <div class="stat-trend trend-up"><i class="ph ph-trend-up"></i> +5%</div>
+                            </div>
+                            <div class="stat-label">Payroll Processed</div>
+                            <div class="stat-value">₹3.1 Lakhs</div>
+                            <div class="mini-chart">
+                                <div class="mini-bar" style="height: 50%"></div>
+                                <div class="mini-bar" style="height: 60%"></div>
+                                <div class="mini-bar" style="height: 55%"></div>
+                                <div class="mini-bar" style="height: 70%"></div>
+                                <div class="mini-bar" style="height: 85%"></div>
+                                <div class="mini-bar active" style="height: 90%"></div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="stat-header">
+                                <div class="stat-icon icon-purple"><i class="ph-fill ph-clock"></i></div>
+                                <div class="stat-trend trend-down"><i class="ph ph-trend-down"></i> -2%</div>
+                            </div>
+                            <div class="stat-label">Pending Salaries</div>
+                            <div class="stat-value">7</div>
+                            <div class="progress-container">
+                                <div
+                                    style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-muted); font-weight:600;">
+                                    <span>Processing...</span>
+                                    <span>65%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-main-grid">
+                        <div class="glass-card">
+                            <h3 style="margin-bottom: 24px; font-size: 1.3rem;">Monthly Expenses Overview</h3>
+                            <div id="overview-expenses-chart"
+                                style="height: 250px; display: flex; align-items: flex-end; justify-content: space-around; padding-bottom: 20px; border-bottom: 2px solid var(--border-color); gap: 20px;">
+                                <!-- Bars will be generated by JS -->
+                            </div>
+                        </div>
+
+                        <div class="glass-card ai-widget">
+                            <div class="ai-header"><i class="ph-fill ph-sparkle"></i> AI Payroll Insights</div>
+                            <div class="ai-list">
+                                <div class="ai-item">
+                                    <i class="ph-fill ph-warning-circle" style="color: #F59E0B;"></i>
+                                    <div class="ai-text">
+                                        <h4>Overtime Anomaly Detected</h4>
+                                        <p>Engineering dept overtime is 25% higher than average this month.</p>
+                                    </div>
+                                </div>
+                                <div class="ai-item">
+                                    <i class="ph-fill ph-check-circle" style="color: var(--accent);"></i>
+                                    <div class="ai-text">
+                                        <h4>Tax Compliance Validated</h4>
+                                        <p>All automatic deductions align with new Q3 tax regulations.</p>
+                                    </div>
+                                </div>
+                                <div class="ai-item">
+                                    <i class="ph-fill ph-chart-line-up"></i>
+                                    <div class="ai-text">
+                                        <h4>Salary Prediction</h4>
+                                        <p>Next month's payout projected to be ₹4.3M based on current hiring.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: EMPLOYEES -->
+                <div id="tab-employees" class="tab-content">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Employee Directory</h1>
+                            <p class="page-subtitle">Manage your team members and their records.</p>
+                        </div>
+                        <button class="btn-cta" id="btn-add-employee"><i class="ph ph-plus"></i> Add Employee</button>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="table-controls">
+                            <div style="display: flex; gap: 12px;">
+                                <button class="btn-outline" id="btn-filter-emp"><i class="ph ph-funnel"></i> Filter</button>
+                                <button class="btn-outline" id="btn-sort-emp"><i class="ph ph-arrows-down-up"></i> Sort</button>
+                            </div>
+                            <button class="btn-outline" id="btn-export-csv"><i class="ph ph-export"></i> Export
+                                CSV</button>
+                        </div>
+
+                        <div style="overflow-x: auto;">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Role & Dept</th>
+                                        <th>Base Salary</th>
+                                        <th>Attendance</th>
+                                        <th>OT & Bonus</th>
+                                        <th>Net Salary</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="emp-table-body">
+                                    <!-- Employee 1 -->
+                                    <tr>
+                                        <td>
+                                            <div class="emp-cell">
+                                                <div class="avatar" style="background: var(--primary);">R</div>
+                                                <div>
+                                                    <div class="emp-name">Rajesh Kumar</div>
+                                                    <div class="emp-email">EMP-001</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Store Manager</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Management</div>
+                                        </td>
+                                        <td style="font-weight: 700;">₹45,000</td>
+                                        <td>
+                                            <div style="font-weight: 600;">26 Days</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">0 Paid, 0 Unpaid</div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">₹2,000 Bonus</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">0h OT</div>
+                                        </td>
+                                        <td style="font-weight: 800; color: var(--primary);">₹47,000</td>
+                                        <td><span class="status-badge status-active"><i class="ph-fill ph-check-circle"></i> Paid</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="btn-icon-small"><i class="ph ph-pencil-simple"></i></button>
+                                                <button class="btn-icon-small"><i class="ph ph-eye"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Employee 2 -->
+                                    <tr>
+                                        <td>
+                                            <div class="emp-cell">
+                                                <div class="avatar" style="background: var(--accent);">P</div>
+                                                <div>
+                                                    <div class="emp-name">Priya Sharma</div>
+                                                    <div class="emp-email">EMP-002</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Accountant</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Finance</div>
+                                        </td>
+                                        <td style="font-weight: 700;">₹35,000</td>
+                                        <td>
+                                            <div style="font-weight: 600;">24 Days</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">2 Paid, 0 Unpaid</div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">No Bonus</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">5h OT (₹500)</div>
+                                        </td>
+                                        <td style="font-weight: 800; color: var(--primary);">₹35,500</td>
+                                        <td><span class="status-badge status-active"><i class="ph-fill ph-check-circle"></i> Paid</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="btn-icon-small"><i class="ph ph-pencil-simple"></i></button>
+                                                <button class="btn-icon-small"><i class="ph ph-eye"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Employee 3 -->
+                                    <tr>
+                                        <td>
+                                            <div class="emp-cell">
+                                                <div class="avatar" style="background: #9A86E9;">A</div>
+                                                <div>
+                                                    <div class="emp-name">Amit Patel</div>
+                                                    <div class="emp-email">EMP-003</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Sales Executive</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Sales</div>
+                                        </td>
+                                        <td style="font-weight: 700;">₹28,000</td>
+                                        <td>
+                                            <div style="font-weight: 600;">26 Days</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">0 Paid, 0 Unpaid</div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">₹3,000 Comm.</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">0h OT</div>
+                                        </td>
+                                        <td style="font-weight: 800; color: var(--primary);">₹31,000</td>
+                                        <td><span class="status-badge status-active"><i class="ph-fill ph-check-circle"></i> Paid</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="btn-icon-small"><i class="ph ph-pencil-simple"></i></button>
+                                                <button class="btn-icon-small"><i class="ph ph-eye"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Employee 4 -->
+                                    <tr>
+                                        <td>
+                                            <div class="emp-cell">
+                                                <div class="avatar" style="background: var(--primary-light);">N</div>
+                                                <div>
+                                                    <div class="emp-name">Neha Gupta</div>
+                                                    <div class="emp-email">EMP-004</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Office Assistant</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Admin</div>
+                                        </td>
+                                        <td style="font-weight: 700;">₹18,000</td>
+                                        <td>
+                                            <div style="font-weight: 600;">25 Days</div>
+                                            <div style="font-size: 0.8rem; color: #E11D48;">0 Paid, 1 Unpaid</div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">No Bonus</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">12h OT (₹1,000)</div>
+                                        </td>
+                                        <td style="font-weight: 800; color: var(--primary);">₹18,310</td>
+                                        <td><span class="status-badge status-active"><i class="ph-fill ph-check-circle"></i> Paid</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="btn-icon-small"><i class="ph ph-pencil-simple"></i></button>
+                                                <button class="btn-icon-small"><i class="ph ph-eye"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Employee 5 -->
+                                    <tr>
+                                        <td>
+                                            <div class="emp-cell">
+                                                <div class="avatar" style="background: #10B981;">V</div>
+                                                <div>
+                                                    <div class="emp-name">Vikas Singh</div>
+                                                    <div class="emp-email">EMP-005</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Delivery Staff</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Logistics</div>
+                                        </td>
+                                        <td style="font-weight: 700;">₹15,000</td>
+                                        <td>
+                                            <div style="font-weight: 600;">26 Days</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">0 Paid, 0 Unpaid</div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">₹1,500 Bonus</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">20h OT (₹1,500)</div>
+                                        </td>
+                                        <td style="font-weight: 800; color: var(--primary);">₹18,000</td>
+                                        <td><span class="status-badge status-active"><i class="ph-fill ph-check-circle"></i> Paid</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="btn-icon-small"><i class="ph ph-pencil-simple"></i></button>
+                                                <button class="btn-icon-small"><i class="ph ph-eye"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Employee 6 -->
+                                    <tr>
+                                        <td>
+                                            <div class="emp-cell">
+                                                <div class="avatar" style="background: #F59E0B;">A</div>
+                                                <div>
+                                                    <div class="emp-name">Anjali Desai</div>
+                                                    <div class="emp-email">EMP-006</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">FS Developer</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Engineering</div>
+                                        </td>
+                                        <td style="font-weight: 700;">₹50,000</td>
+                                        <td>
+                                            <div style="font-weight: 600;">22 Days</div>
+                                            <div style="font-size: 0.8rem; color: #E11D48;">2 Paid, 2 Unpaid</div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">No Bonus</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">0h OT</div>
+                                        </td>
+                                        <td style="font-weight: 800; color: var(--primary);">₹46,154</td>
+                                        <td><span class="status-badge status-leave"><i class="ph-fill ph-clock"></i> Pending</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="btn-icon-small"><i class="ph ph-pencil-simple"></i></button>
+                                                <button class="btn-icon-small"><i class="ph ph-eye"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Employee 7 -->
+                                    <tr>
+                                        <td>
+                                            <div class="emp-cell">
+                                                <div class="avatar" style="background: var(--primary);">K</div>
+                                                <div>
+                                                    <div class="emp-name">Karan Verma</div>
+                                                    <div class="emp-email">EMP-007</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Sales Exec</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Sales</div>
+                                        </td>
+                                        <td style="font-weight: 700;">₹22,000</td>
+                                        <td>
+                                            <div style="font-weight: 600;">26 Days</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">0 Paid, 0 Unpaid</div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">₹2,500 Comm.</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">0h OT</div>
+                                        </td>
+                                        <td style="font-weight: 800; color: var(--primary);">₹24,500</td>
+                                        <td><span class="status-badge status-active"><i class="ph-fill ph-check-circle"></i> Paid</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="btn-icon-small"><i class="ph ph-pencil-simple"></i></button>
+                                                <button class="btn-icon-small"><i class="ph ph-eye"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Employee 8 -->
+                                    <tr>
+                                        <td>
+                                            <div class="emp-cell">
+                                                <div class="avatar" style="background: var(--accent);">P</div>
+                                                <div>
+                                                    <div class="emp-name">Pooja Iyer</div>
+                                                    <div class="emp-email">EMP-008</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">HR Manager</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">HR</div>
+                                        </td>
+                                        <td style="font-weight: 700;">₹30,000</td>
+                                        <td>
+                                            <div style="font-weight: 600;">26 Days</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">0 Paid, 0 Unpaid</div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">No Bonus</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">0h OT</div>
+                                        </td>
+                                        <td style="font-weight: 800; color: var(--primary);">₹30,000</td>
+                                        <td><span class="status-badge status-active"><i class="ph-fill ph-check-circle"></i> Paid</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="btn-icon-small"><i class="ph ph-pencil-simple"></i></button>
+                                                <button class="btn-icon-small"><i class="ph ph-eye"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Employee 9 -->
+                                    <tr>
+                                        <td>
+                                            <div class="emp-cell">
+                                                <div class="avatar" style="background: #9A86E9;">S</div>
+                                                <div>
+                                                    <div class="emp-name">Suresh Nair</div>
+                                                    <div class="emp-email">EMP-009</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Delivery Staff</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Logistics</div>
+                                        </td>
+                                        <td style="font-weight: 700;">₹15,000</td>
+                                        <td>
+                                            <div style="font-weight: 600;">23 Days</div>
+                                            <div style="font-size: 0.8rem; color: #E11D48;">0 Paid, 3 Unpaid</div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">No Bonus</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">15h OT (₹1,125)</div>
+                                        </td>
+                                        <td style="font-weight: 800; color: var(--primary);">₹14,394</td>
+                                        <td><span class="status-badge status-leave"><i class="ph-fill ph-clock"></i> Pending</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="btn-icon-small"><i class="ph ph-pencil-simple"></i></button>
+                                                <button class="btn-icon-small"><i class="ph ph-eye"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Employee 10 -->
+                                    <tr>
+                                        <td>
+                                            <div class="emp-cell">
+                                                <div class="avatar" style="background: var(--primary-light);">R</div>
+                                                <div>
+                                                    <div class="emp-name">Rohan Nerkar</div>
+                                                    <div class="emp-email">EMP-010</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">UI Developer</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Engineering</div>
+                                        </td>
+                                        <td style="font-weight: 700;">₹40,000</td>
+                                        <td>
+                                            <div style="font-weight: 600;">26 Days</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">0 Paid, 0 Unpaid</div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">₹5,000 Bonus</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">10h OT (₹1,500)</div>
+                                        </td>
+                                        <td style="font-weight: 800; color: var(--primary);">₹46,500</td>
+                                        <td><span class="status-badge status-active"><i class="ph-fill ph-check-circle"></i> Paid</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="btn-icon-small"><i class="ph ph-pencil-simple"></i></button>
+                                                <button class="btn-icon-small"><i class="ph ph-eye"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: PAYROLL PROCESSING & CALCULATOR -->
+                <div id="tab-payroll" class="tab-content">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Advanced Payroll Calculator</h1>
+                            <p class="page-subtitle">Configure base, allowances, and auto-calculate deductions
+                                dynamically.</p>
+                        </div>
+                    </div>
+
+                    <div class="payroll-grid">
+                        <!-- Calc Input Section -->
+                        <div class="glass-card calc-section">
+                            <h3><i class="ph-fill ph-faders"></i> Configuration</h3>
+
+                            <div class="input-grid-2">
+                                <div class="input-group">
+                                    <label>Select Employee</label>
+                                    <select id="payroll-emp-select">
+                                        <option value="45000">Rajesh Kumar (EMP-001)</option>
+                                        <option value="35000">Priya Sharma (EMP-002)</option>
+                                        <option value="28000">Amit Patel (EMP-003)</option>
+                                        <option value="18000">Neha Gupta (EMP-004)</option>
+                                        <option value="50000">Anjali Desai (EMP-006)</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Month</label>
+                                    <select id="payroll-month-select">
+                                        <option>May 2026</option>
+                                        <option>April 2026</option>
+                                        <option>March 2026</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <hr style="border: 0; border-top: 1px dashed var(--border-color); margin: 24px 0;">
+
+                            <div class="input-grid-2">
+                                <div class="input-group">
+                                    <label>Base Salary (₹)</label>
+                                    <input type="number" value="8500" id="calc-base">
+                                </div>
+                                <div class="input-group">
+                                    <label>Overtime (Hours)</label>
+                                    <input type="number" value="12" id="calc-ot">
+                                </div>
+                                <div class="input-group">
+                                    <label>Performance Bonus (₹)</label>
+                                    <input type="number" value="500" id="calc-bonus">
+                                </div>
+                                <div class="input-group">
+                                    <label>Unpaid Leaves (Days)</label>
+                                    <input type="number" value="0" id="calc-leaves">
+                                </div>
+                                <div class="input-group">
+                                    <label>Paid Leaves (Days)</label>
+                                    <input type="number" value="0" id="calc-paid-leaves">
+                                </div>
+                            </div>
+
+                            <button class="btn-cta" style="margin-top: 20px; width: 100%; justify-content: center;"><i
+                                    class="ph ph-calculator"></i> Recalculate Automatically</button>
+                        </div>
+
+                        <!-- Breakdown Display -->
+                        <div class="glass-card">
+                            <h3><i class="ph-fill ph-receipt"></i> Salary Breakdown</h3>
+
+                            <div class="salary-breakdown" style="margin-top: 20px;" id="salary-breakdown-container">
+                                <div class="breakdown-row">
+                                    <span>Base Salary</span>
+                                    <span id="bd-base">₹8,500.00</span>
+                                </div>
+                                <div class="breakdown-row row-add">
+                                    <span>Overtime Pay</span>
+                                    <span id="bd-ot">+₹450.00</span>
+                                </div>
+                                <div class="breakdown-row row-add">
+                                    <span>Bonuses</span>
+                                    <span id="bd-bonus">+₹500.00</span>
+                                </div>
+                                <div class="breakdown-row row-deduct">
+                                    <span>Unpaid Leaves</span>
+                                    <span id="bd-leave">-₹0.00</span>
+                                </div>
+                                <div class="breakdown-row row-deduct">
+                                    <span>Tax Deduction (15%)</span>
+                                    <span id="bd-tax">-₹1,417.50</span>
+                                </div>
+                                <div class="breakdown-row row-deduct">
+                                    <span>Health Insurance</span>
+                                    <span id="bd-health">-₹150.00</span>
+                                </div>
+
+                                <div class="net-salary">
+                                    <span>Net Payout</span>
+                                    <span class="net-amount" id="bd-net">₹7,882.50</span>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 16px; margin-top: 24px;">
+                                <button class="btn-outline" style="flex: 1; justify-content: center;"><i
+                                        class="ph ph-download-simple"></i> Payslip</button>
+                                <button class="btn-cta" style="flex: 2; justify-content: center;"><i
+                                        class="ph-fill ph-paper-plane-right"></i> Process Payment</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: CALCULATOR -->
+                <div id="tab-calculator" class="tab-content">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Quick Salary Calculator</h1>
+                            <p class="page-subtitle">Instantly estimate net payouts before processing payroll.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card" style="max-width: 600px; margin: 0 auto;">
+                        <h3 style="margin-bottom: 20px;"><i class="ph-fill ph-calculator"></i> Estimate Tool</h3>
+                        <div class="input-group" style="margin-bottom: 16px;">
+                            <label>Base Salary Amount (₹)</label>
+                            <input type="number" id="quick-base" value="5000">
+                        </div>
+                        <div class="input-group" style="margin-bottom: 16px;">
+                            <label>Allowances (₹)</label>
+                            <input type="number" id="quick-allowance" value="200">
+                        </div>
+                        <div class="input-group" style="margin-bottom: 24px;">
+                            <label>Deductions (₹)</label>
+                            <input type="number" id="quick-deduction" value="150">
+                        </div>
+                        <div
+                            style="padding: 20px; background: var(--bg-main); border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <span style="font-weight: 600; color: var(--text-muted);">Estimated Net Salary</span>
+                            <span id="quick-result"
+                                style="font-size: 2rem; font-weight: 800; color: var(--primary);">₹5,050.00</span>
+                        </div>
+                        <button class="btn-cta" id="btn-quick-calc"
+                            style="width: 100%; justify-content: center;">Calculate</button>
+                    </div>
+                </div>
+
+                <!-- TAB: REPORTS -->
+                <div id="tab-reports" class="tab-content">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Reports & Analytics</h1>
+                            <p class="page-subtitle">Comprehensive data visualization for company payroll metrics.</p>
+                        </div>
+                    </div>
+                    <div class="dash-main-grid">
+                        <div class="glass-card">
+                            <h3 style="margin-bottom: 24px;">Payroll Expenses by Department</h3>
+                            <div id="reports-dept-chart"
+                                style="height: 300px; display: flex; align-items: flex-end; justify-content: space-around; padding-bottom: 20px; border-bottom: 2px solid var(--border-color);">
+                                <!-- Bars will be generated by JS -->
+                            </div>
+                        </div>
+                        <div class="glass-card">
+                            <h3 style="margin-bottom: 24px;">Tax Breakdown</h3>
+                            <div id="tax-breakdown-container" style="display: flex; flex-direction: column; gap: 20px;">
+                                <!-- Tax breakdown bars generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- TAB: ATTENDANCE -->
+                <div id="tab-attendance" class="tab-content">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Attendance & Leave Analytics</h1>
+                            <p class="page-subtitle">Monitor team presence, leaves, and activity timelines.</p>
+                        </div>
+                    </div>
+                    <div class="dash-main-grid">
+                        <div class="glass-card">
+                            <h3 style="margin-bottom: 20px;"><i class="ph-fill ph-calendar-check"></i> Leave Requests
+                            </h3>
+                            <div style="display: flex; flex-direction: column; gap: 16px;">
+                                <!-- Leave Card 1 -->
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--bg-main); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                                    <div class="emp-cell">
+                                        <div class="avatar" style="background: var(--primary);">R</div>
+                                        <div>
+                                            <div class="emp-name">Rohan Nerkar</div>
+                                            <div class="emp-email">Sick Leave (2 Days)</div>
+                                        </div>
+                                    </div>
+                                    <div class="action-btns">
+                                        <button class="btn-icon-small" style="color: #059669; border-color: #059669;"
+                                            title="Approve"><i class="ph ph-check"></i></button>
+                                        <button class="btn-icon-small" style="color: #E11D48; border-color: #E11D48;"
+                                            title="Reject"><i class="ph ph-x"></i></button>
+                                    </div>
+                                </div>
+                                <!-- Leave Card 2 -->
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--bg-main); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                                    <div class="emp-cell">
+                                        <div class="avatar" style="background: var(--accent);">A</div>
+                                        <div>
+                                            <div class="emp-name">Anjali Desai</div>
+                                            <div class="emp-email">Vacation (5 Days)</div>
+                                        </div>
+                                    </div>
+                                    <div class="action-btns">
+                                        <button class="btn-icon-small" style="color: #059669; border-color: #059669;"
+                                            title="Approve"><i class="ph ph-check"></i></button>
+                                        <button class="btn-icon-small" style="color: #E11D48; border-color: #E11D48;"
+                                            title="Reject"><i class="ph ph-x"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <h3 style="margin-bottom: 20px;"><i class="ph-fill ph-chart-bar"></i> Monthly Attendance
+                                Progress</h3>
+                            <div id="attendance-progress-container" style="display: flex; flex-direction: column; gap: 24px;">
+                                <!-- Bars will be generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: SETTINGS -->
+                <div id="tab-settings" class="tab-content">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Platform Settings</h1>
+                            <p class="page-subtitle">Configure company details, payroll preferences, and access
+                                controls.</p>
+                        </div>
+                    </div>
+                    <div class="dash-main-grid">
+                        <div class="glass-card">
+                            <h3 style="margin-bottom: 20px;"><i class="ph-fill ph-buildings"></i> Company Profile</h3>
+                            <div class="input-grid-2">
+                                <div class="input-group">
+                                    <label>Company Name</label>
+                                    <input type="text" id="setting-company-name" value="PayEase Inc.">
+                                </div>
+                                <div class="input-group">
+                                    <label>Currency Selection</label>
+                                    <select id="setting-currency">
+                                        <option value="INR">INR (₹)</option>
+                                        <option value="USD">USD ($)</option>
+                                        <option value="EUR">EUR (€)</option>
+                                        <option value="GBP">GBP (£)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-group" style="margin-top: 16px;">
+                                <label>Work Day Configuration (Days per month)</label>
+                                <input type="number" id="setting-work-days" value="26">
+                            </div>
+                            <button id="btn-save-profile" class="btn-cta" style="margin-top: 24px;">Save Company Profile</button>
+                        </div>
+
+                        <div class="glass-card">
+                            <h3 style="margin-bottom: 20px;"><i class="ph-fill ph-shield-check"></i> Security &
+                                Preferences</h3>
+                            <div class="input-group" style="margin-bottom: 16px;">
+                                <label>Default Tax Bracket</label>
+                                <select>
+                                    <option>Standard (15%)</option>
+                                    <option>Premium (25%)</option>
+                                </select>
+                            </div>
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; padding: 16px; background: var(--bg-main); border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-bottom: 16px;">
+                                <div style="font-weight: 600;">Two-Factor Authentication (2FA)</div>
+                                <div
+                                    style="width: 44px; height: 24px; background: var(--primary); border-radius: 20px; position: relative; cursor: pointer;">
+                                    <div
+                                        style="width: 18px; height: 18px; background: white; border-radius: 50%; position: absolute; right: 3px; top: 3px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; padding: 16px; background: var(--bg-main); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                                <div style="font-weight: 600;">Dark Mode Theme</div>
+                                <div id="dark-mode-toggle" class="toggle-switch">
+                                    <div class="toggle-circle"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Employee Modal -->
+    <div id="emp-modal" class="modal-overlay">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Employee Details</h3>
+                <button class="btn-icon-small" id="close-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-grid-2">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="modal-emp-name" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Employee ID</label>
+                        <input type="text" id="modal-emp-id" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Role</label>
+                        <input type="text" id="modal-emp-role" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Base Salary</label>
+                        <input type="text" id="modal-emp-salary" readonly>
+                    </div>
+                </div>
+                <div style="margin-top: 24px; display: flex; justify-content: flex-end; gap: 12px;">
+                    <button class="btn-outline" id="cancel-modal">Cancel</button>
+                    <button class="btn-cta" id="save-modal" style="display: none;">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-scripts.js"></script>
+</body>
+
+</html>
